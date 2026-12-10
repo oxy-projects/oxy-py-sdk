@@ -7,7 +7,7 @@ from http import HTTPMethod
 import json
 from unittest.mock import Mock, patch
 
-import httpx
+import httpx2
 import pytest
 from pydantic import RootModel
 
@@ -18,15 +18,15 @@ from oxy.utils.http._model import RequestUrl
 @pytest.fixture
 def captured_requests():
     requests = []
-    real_client = httpx.AsyncClient
+    real_client = httpx2.AsyncClient
 
     def handler(request):
         requests.append(request)
-        return httpx.Response(200, json={'ok': True, 'data': {'pong': 1}})
+        return httpx2.Response(200, json={'ok': True, 'data': {'pong': 1}})
 
     with patch('oxy.utils.http._api.AsyncClient',
                side_effect=lambda **kwargs: real_client(
-                   transport=httpx.MockTransport(handler), **kwargs)):
+                   transport=httpx2.MockTransport(handler), **kwargs)):
         yield requests
 
 
@@ -81,7 +81,7 @@ def test_content_type_header_rejected(captured_requests, debug):
 
 
 def test_http_response_properties():
-    response = HttpResponse(200, 'curl ...', request=httpx.Request('GET', 'https://example.test'))
+    response = HttpResponse(200, 'curl ...', request=httpx2.Request('GET', 'https://example.test'))
     assert response.status_code == 200
     assert response.text == 'curl ...'
     assert response.raise_for_status() is response
@@ -133,8 +133,8 @@ def test_curl_debug_does_not_send_request(captured_requests):
 
 
 def test_http_response_error_status():
-    with pytest.raises(httpx.HTTPStatusError):
-        HttpResponse(500, 'error', request=httpx.Request('GET', 'https://example.test')).raise_for_status()
+    with pytest.raises(httpx2.HTTPStatusError):
+        HttpResponse(500, 'error', request=httpx2.Request('GET', 'https://example.test')).raise_for_status()
 
 
 def test_curl_get_query_params(captured_requests):
@@ -169,7 +169,7 @@ def test_post_extra_query_params(captured_requests):
     @api.post_json(RequestUrl('https://example.test/items?tag=a&tag=b'))
     async def items():
         return HttpRequest(data={}, extra=HttpRequestExtra(
-            query_params=httpx.QueryParams({'token': 'abc'}),
+            query_params=httpx2.QueryParams({'token': 'abc'}),
         ))
 
     asyncio.run(items())
@@ -253,7 +253,7 @@ def test_curl_query_methods(method, captured_requests):
     args = result['args']
     assert args[:3] == ['-g', '-X', str(method)]
     assert ('--head' in args) == (method == HTTPMethod.HEAD)
-    params = httpx.URL(args[3]).params
+    params = httpx2.URL(args[3]).params
     assert params.get_list('tag') == ['a', 'b']
     assert params['q'] == "O'Reilly & 中文"
     assert params.get_list('filter[]') == ['a', 'b']

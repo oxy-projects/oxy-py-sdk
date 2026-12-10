@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "oxy-py-sdk"
-version = "1.1.2"
+version = "1.2.0"
 description = "Python utilities for HTTP, configuration, cryptography, and data processing"
 readme = "README.md"
 license = "MIT"
@@ -36,7 +36,7 @@ data = [
 ]
 http = [
   # HTTP请求库。
-  "httpx[http2]>=0.28.1",
+  "httpx2[http2]>=2.18.1,<3",
   # 类型约束，数据校验。
   "pydantic>=2.13.4",
 ]
@@ -61,7 +61,6 @@ Changelog = "https://github.com/oxy-projects/oxy-py-sdk/blob/main/CHANGELOG.md"
 dev = [
   "pandas-stubs>=3.0.5.260730",
   "pytest>=8.0",
-  "respx>=0.21",
 ]
 
 [tool.hatch.build.targets.wheel]

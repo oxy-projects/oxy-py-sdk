@@ -4,7 +4,7 @@ from functools import cached_property
 from json import JSONDecodeError
 from typing import Any, Callable
 
-from httpx import URL, Request, Response, QueryParams
+from httpx2 import URL, Request, Response, QueryParams
 from pydantic import BaseModel, TypeAdapter
 
 from oxy.utils.lang.charset import Charset
@@ -152,7 +152,7 @@ class HttpRequestExtra:
 
 class HttpResponse(Response):
     """
-    Curl-debug stub response that mirrors the httpx Response attributes used by
+    Curl-debug stub response that mirrors the httpx2 Response attributes used by
     `_common_response_parser` (status_code / text / raise_for_status / json).
     """
     def __init__(self, status_code: int, text: str, *, request: Request):

@@ -6,7 +6,7 @@ from http import HTTPMethod
 from json import JSONDecodeError
 from typing import Any, Optional, Callable, Mapping
 
-from httpx import Response, HTTPStatusError, Request, AsyncClient, QueryParams
+from httpx2 import Response, HTTPStatusError, Request, AsyncClient, QueryParams
 from pydantic import BaseModel, TypeAdapter, RootModel
 
 from oxy.utils.http._model import (

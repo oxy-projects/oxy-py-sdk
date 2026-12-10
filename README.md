@@ -24,7 +24,7 @@ pip install "oxy-py-sdk[all]"          # 全部功能依赖，含彩色日志
 | --- | --- | --- |
 | codec | pycryptodome、cryptography | `oxy.utils.codec` |
 | data | pandas、openpyxl | `oxy.utils.data`、`oxy.utils.data.cache` |
-| http | httpx（含 HTTP/2）、pydantic | `oxy.utils.http` |
+| http | httpx2（含 HTTP/2）、pydantic | `oxy.utils.http` |
 | setting | pyyaml | `oxy.utils.setting` |
 
 `setting` 的字典读取和转换不需要 YAML 依赖；配置文件加解密需要同时安装 `setting` 和 `codec`。

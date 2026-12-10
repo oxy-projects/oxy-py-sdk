@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- HTTP 工具迁移到 `httpx2`。调用方传入的 URL、查询参数、请求和响应对象以及捕获的 HTTP 异常须使用 `httpx2` 对应类型。
+
 ## 1.1.2 - 2026-11-26
 
 - `hide_error`、`project_path`、`setting.config`、`setting.read` 和 `cached_excel` 支持装饰 `async def`，现有同步调用方式继续可用。
